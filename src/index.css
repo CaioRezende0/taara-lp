@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand-primary: #000000;
+  --color-brand-accent: #3b82f6;
+  --color-brand-glow: rgba(59, 130, 246, 0.5);
+}
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 antialiased bg-white selection:bg-blue-100 selection:text-blue-900;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight font-bold;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm;
+  }
+
+  .futuristic-border {
+    @apply relative overflow-hidden;
+  }
+
+  .futuristic-border::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-[1px] bg-blue-500 transition-all duration-500;
+  }
+
+  .futuristic-border:hover::after {
+    @apply w-full;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-black via-gray-700 to-blue-600;
+  }
+}
+
+/* Custom animations for the "light" theme */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
